@@ -1,0 +1,95 @@
+---
+const base = import.meta.env.BASE_URL;
+
+// Proof points from recent projects: how fast processes and apps get built today.
+const proofs = [
+  {
+    metric: 'Wenige Stunden',
+    title: 'Binoxxo Pro',
+    url: 'projekte/binoxxo-pro/',
+    text: 'Von der Idee im Zug bis zur eingereichten App: komplett am Handy mit Claude entwickelt.',
+  },
+  {
+    metric: '< 2 Tage',
+    title: 'Aare Fundbüro',
+    url: 'projekte/aare-fundbuero/',
+    text: 'Vom ersten Gespräch bis zur fertigen Webseite mit Meldeformular. Nach einer Woche kamen die ersten Meldungen.',
+  },
+  {
+    metric: '< 2 Wochen',
+    title: 'boat2bag',
+    url: 'projekte/boat2bag/',
+    text: 'Zwei Websites zu einem Shopify-Auftritt zusammengeführt, und der ganze Verein auf dem Weg zur KI-nativen Organisation.',
+  },
+  {
+    metric: 'Am selben Tag',
+    title: 'Matte Brennerei',
+    url: 'projekte/matte-brennerei/',
+    text: 'Kurz vor einem Event eine neue Automatisierung für die Weiterleitung von Käufen. «Das ging total flott, besten Dank!»',
+  },
+];
+
+const steps = [
+  {
+    title: 'Kostenloses Erstgespräch',
+    text: 'Du erzählst mir, wo es heute hakt: ein Prozess, eine Idee, eine Webseite. Ich höre zu und stelle die richtigen Fragen.',
+  },
+  {
+    title: 'Fallweises Angebot',
+    text: 'Ich schlage dir den pragmatischsten Weg vor, mit klarer Schätzung. Kein Standardpaket, sondern das, was dein Fall braucht.',
+  },
+  {
+    title: 'Umsetzung in kurzen Etappen',
+    text: 'Du siehst früh erste Resultate und redest mit. Feedback setze ich oft noch am selben Tag um.',
+  },
+];
+---
+
+<section id="arbeitsweise" class="bg-white py-20 border-b border-gray-100">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="reveal font-display text-2xl md:text-3xl text-navy text-center mb-2">So digitalisiere ich heute</h2>
+    <p class="reveal text-gray-600 text-center mb-12 max-w-3xl mx-auto" style="transition-delay: 0.1s">
+      Mit KI-Werkzeugen wie Claude entstehen Apps, Webseiten und Automatisierungen heute in Stunden und Tagen
+      statt in Monaten. Das ist nicht Theorie: So habe ich meine Projekte der letzten Monate gebaut. Genau diese
+      Erfahrung bringe ich in dein Projekt, als Beratung und in der Umsetzung.
+    </p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {proofs.map((p, i) => (
+        <a
+          href={`${base}${p.url}`}
+          class="reveal group flex flex-col border border-gray-200 hover:border-brand rounded-lg p-6 transition-colors"
+          style={`transition-delay: ${i * 0.1}s`}
+        >
+          <span class="font-display text-2xl text-brand">{p.metric}</span>
+          <span class="font-display text-navy group-hover:text-brand transition-colors mt-2">{p.title} →</span>
+          <span class="text-sm text-gray-700 leading-relaxed mt-2">{p.text}</span>
+        </a>
+      ))}
+    </div>
+
+    <h3 class="reveal font-display text-xl md:text-2xl text-navy text-center mt-16 mb-8">So arbeiten wir zusammen</h3>
+    <ol class="grid grid-cols-1 sm:grid-cols-3 gap-8">
+      {steps.map((s, i) => (
+        <li class="reveal text-center" style={`transition-delay: ${i * 0.15}s`}>
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-brand/15 text-brand font-display mb-3">{i + 1}</span>
+          <p class="font-display text-navy mb-2">{s.title}</p>
+          <p class="text-sm text-gray-700 leading-relaxed">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="reveal mt-12 bg-gray-50 border border-gray-200 rounded-lg p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-center md:text-left">
+        <p class="font-display text-navy text-lg">Beratung &amp; Umsetzung ab CHF 150.– pro Stunde</p>
+        <p class="text-sm text-gray-600 mt-1">Abgerechnet nach Aufwand oder als fixes Angebot pro Projekt. Das Erstgespräch ist kostenlos.</p>
+      </div>
+      <button
+        data-drawer="kontakt"
+        class="shrink-0 inline-block border border-brand text-brand hover:bg-brand hover:text-white transition-colors px-5 py-2 text-sm font-display tracking-wide"
+      >
+        Erstgespräch anfragen
+      </button>
+    </div>
+  </div>
+</section>
