@@ -1,14 +1,19 @@
 ---
 import '../styles/global.css';
 
+import { services, serviceUrl } from '../data/services';
+
 interface Props {
   title?: string;
   description?: string;
+  /** Extra JSON-LD objects for this page (e.g. Service, BreadcrumbList). */
+  jsonLd?: Record<string, unknown>[];
 }
 
 const {
-  title = 'sidefyn – Webseiten & Digitalisierung für Startups & KMU in Bern',
-  description = 'sidefyn hilft Startups, KMU und Vereinen in Bern zu einer neuen Webseite, Webapplikation oder Digitalisierung. Schnell, unkompliziert und fair budgetiert.',
+  title = 'Webentwicklung in Bern: Webseiten, Apps, Automatisierung & KI | sidefyn',
+  description = 'Webentwickler aus Bern für KMU, Startups und Vereine: Webseiten, Webapplikationen, Apps, Automatisierungen und KI-Beratung. Persönlich, schnell und fair budgetiert.',
+  jsonLd = [],
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL;
@@ -16,14 +21,25 @@ const siteUrl = (Astro.site?.toString() ?? 'https://sidefyn.ch').replace(/\/$/, 
 const assetUrl = (path: string) => new URL(path.replace(/^\//, ''), `${siteUrl}${base}`).toString();
 const pageUrl = siteUrl + Astro.url.pathname;
 
+const businessId = `${siteUrl}/#organization`;
+const founderId = `${siteUrl}/#david-wiedmer`;
+const ogImage = assetUrl('/img/og/sidefyn-og.jpg');
+
+// Same business description on every page (not the page's own description),
+// so Google always sees one consistent entity.
 const localBusinessSchema = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
+  '@id': businessId,
   name: 'sidefyn GmbH',
+  alternateName: 'sidefyn',
   url: siteUrl + base,
   logo: assetUrl('/img/logo/sidefyn.webp'),
-  image: assetUrl('/img/logo/sidefyn.webp'),
-  description,
+  image: [ogImage, assetUrl('/img/logo/sidefyn.webp')],
+  description:
+    'Webentwicklung aus Bern: Webseiten, Webapplikationen, Apps, Automatisierungen und KI-Beratung für KMU, Startups und Vereine.',
+  slogan: 'Einfachheit und Pragmatismus in jedem Projekt.',
+  foundingDate: '2012',
   email: 'info@sidefyn.ch',
   telephone: '+41795339799',
   address: {
@@ -33,9 +49,48 @@ const localBusinessSchema = {
     addressLocality: 'Bern',
     addressCountry: 'CH',
   },
-  areaServed: {
-    '@type': 'City',
-    name: 'Bern',
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 46.9619334,
+    longitude: 7.4554574,
+  },
+  hasMap: 'https://maps.google.com?q=Weingartstrasse+1,+3014+Bern,+Switzerland',
+  areaServed: [
+    { '@type': 'City', name: 'Bern' },
+    { '@type': 'AdministrativeArea', name: 'Kanton Bern' },
+    { '@type': 'Country', name: 'Schweiz' },
+  ],
+  knowsAbout: [
+    'Webentwicklung',
+    'Webdesign',
+    'Webapplikationen',
+    'App-Entwicklung iOS und Android',
+    'Onlineshops',
+    'Prozessautomatisierung',
+    'API-Integrationen',
+    'Digitalisierung für KMU',
+    'Künstliche Intelligenz',
+    'LLM-Integration',
+  ],
+  founder: {
+    '@type': 'Person',
+    '@id': founderId,
+    name: 'David Wiedmer',
+    jobTitle: 'Gründer und Webentwickler',
+    image: assetUrl('/img/team/david-wiedmer.webp'),
+    sameAs: ['https://www.linkedin.com/in/davidwiedmer/'],
+  },
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Leistungen',
+    itemListElement: services.map((s) => ({
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name: s.schemaName,
+        url: siteUrl + serviceUrl(s.slug),
+      },
+    })),
   },
   sameAs: ['https://www.linkedin.com/in/davidwiedmer/'],
 };
@@ -54,19 +109,25 @@ const localBusinessSchema = {
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={pageUrl} />
-    <meta property="og:image" content={assetUrl('/img/logo/sidefyn.webp')} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="sidefyn" />
     <meta property="og:locale" content="de_CH" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={assetUrl('/img/logo/sidefyn.webp')} />
-    <link rel="icon" type="image/png" href="img/icon/favicon.png" />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="icon" type="image/png" href={`${base}img/icon/favicon.png`} />
     <link rel="canonical" href={pageUrl} />
     <link rel="preload" href="/fonts/oxygen-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/oxygen-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/img/logo/sidefyn.webp" as="image" />
     <title>{title}</title>
     <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
+    {jsonLd.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...schema })} />
+    ))}
   </head>
   <body class="bg-white text-gray-900">
     <slot />

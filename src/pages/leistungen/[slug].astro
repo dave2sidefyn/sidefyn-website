@@ -1,0 +1,142 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Backdrop from '../../components/Backdrop.astro';
+import HeaderNav from '../../components/HeaderNav.astro';
+import Footer from '../../components/Footer.astro';
+import DrawerKontakt from '../../components/DrawerKontakt.astro';
+import { services, serviceUrl, type Service } from '../../data/services';
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+
+interface Props {
+  service: Service;
+}
+
+const { service } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const siteUrl = (Astro.site?.toString() ?? 'https://sidefyn.ch').replace(/\/$/, '');
+const pageUrl = siteUrl + serviceUrl(service.slug);
+const otherServices = services.filter((s) => s.slug !== service.slug);
+
+const jsonLd = [
+  {
+    '@type': 'Service',
+    '@id': `${pageUrl}#service`,
+    name: service.schemaName,
+    serviceType: service.name,
+    description: service.description,
+    url: pageUrl,
+    provider: { '@id': `${siteUrl}/#organization` },
+    areaServed: [
+      { '@type': 'City', name: 'Bern' },
+      { '@type': 'AdministrativeArea', name: 'Kanton Bern' },
+      { '@type': 'Country', name: 'Schweiz' },
+    ],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: service.name,
+      itemListElement: service.offer.map((o) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: o.title, description: o.text },
+      })),
+    },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'sidefyn', item: `${siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: 'Kompetenzen', item: `${siteUrl}/#kompetenzen` },
+      { '@type': 'ListItem', position: 3, name: service.name, item: pageUrl },
+    ],
+  },
+];
+---
+
+<Layout title={service.title} description={service.description} jsonLd={jsonLd}>
+  <Backdrop />
+  <HeaderNav />
+
+  <main>
+    <section class="bg-navy pt-32 pb-16 px-6">
+      <div class="max-w-3xl mx-auto text-center">
+        <nav aria-label="Breadcrumb" class="text-sm font-display tracking-wide">
+          <a href={`${base}#kompetenzen`} class="text-brand hover:underline">← Alle Kompetenzen</a>
+        </nav>
+        <p class="text-brand text-sm font-display tracking-widest uppercase mt-4 mb-2">{service.eyebrow}</p>
+        <h1 class="font-display text-3xl md:text-5xl text-white">{service.heading}</h1>
+      </div>
+    </section>
+
+    <article class="bg-white py-16 px-6">
+      <div class="max-w-3xl mx-auto">
+        <div class="space-y-5 text-gray-700 leading-relaxed">
+          {service.intro.map((p) => <p>{p}</p>)}
+        </div>
+
+        <div class="mt-8">
+          <button data-drawer="kontakt" class="inline-block border border-brand text-brand hover:bg-brand hover:text-white transition-colors px-5 py-2 text-sm font-display tracking-wide">
+            Unverbindlich anfragen
+          </button>
+          <p class="text-gray-500 text-xs mt-2">Kostenlos und unverbindlich. Antwort garantiert innerhalb 24h.</p>
+        </div>
+
+        <h2 class="font-display text-2xl text-navy mt-14 mb-6">Das biete ich dir</h2>
+        <div class="grid sm:grid-cols-2 gap-6">
+          {service.offer.map((o) => (
+            <div class="border border-gray-200 rounded-lg p-5">
+              <h3 class="font-display text-lg text-brand mb-2">{o.title}</h3>
+              <p class="text-sm text-gray-700 leading-relaxed">{o.text}</p>
+            </div>
+          ))}
+        </div>
+
+        <h2 class="font-display text-2xl text-navy mt-14 mb-6">Projekte aus der Praxis</h2>
+        <ul class="space-y-4">
+          {service.references.map((r) => (
+            <li>
+              <a href={`${base}${r.url.replace(/^\//, '')}`} class="group block border border-gray-200 hover:border-brand rounded-lg p-5 transition-colors">
+                <span class="font-display text-navy group-hover:text-brand transition-colors">{r.title} →</span>
+                <span class="block text-sm text-gray-700 mt-1">{r.text}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <h2 class="font-display text-2xl text-navy mt-14 mb-6">Warum sidefyn aus Bern?</h2>
+        <ul class="space-y-3 text-gray-700 leading-relaxed list-disc pl-5">
+          <li>Du hast direkt mit mir zu tun, von der ersten Idee bis zum Betrieb, ohne Agentur-Bürokratie.</li>
+          <li>Seit 2012 setze ich mit sidefyn GmbH Projekte für KMU, Startups und Vereine um, vor allem in Bern.</li>
+          <li>Schnell, unkompliziert und fair budgetiert: Kein Auftrag ist zu klein, keine Idee zu gross.</li>
+          <li>Persönlich erreichbar an der Weingartstrasse 1 in 3014 Bern, und gerne auch remote.</li>
+        </ul>
+
+        <h2 class="font-display text-2xl text-navy mt-14 mb-6">Häufige Fragen</h2>
+        <div class="space-y-3">
+          {service.faq.map((f) => (
+            <details class="border border-gray-200 rounded-lg p-5 group">
+              <summary class="font-display text-navy cursor-pointer">{f.q}</summary>
+              <p class="text-sm text-gray-700 leading-relaxed mt-3">{f.a}</p>
+            </details>
+          ))}
+        </div>
+
+        <div class="border-t border-gray-100 mt-14 pt-8">
+          <p class="text-xs text-gray-400 uppercase tracking-wide mb-3">Weitere Kompetenzen</p>
+          <div class="flex flex-wrap gap-3">
+            {otherServices.map((s) => (
+              <a href={`${base}leistungen/${s.slug}/`} class="border border-gray-300 hover:border-brand hover:text-brand text-gray-600 transition-colors px-4 py-2 text-sm font-display tracking-wide">
+                {s.name} in Bern
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <Footer />
+  <DrawerKontakt />
+  <script type="module" src={`${base}scripts/site.js`}></script>
+</Layout>
