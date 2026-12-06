@@ -4,6 +4,11 @@ const base = import.meta.env.BASE_URL;
 
 <section id="kompetenzen" class="bg-white py-20">
   <div class="max-w-5xl mx-auto px-6">
+    <h2 class="reveal font-display text-2xl md:text-3xl text-navy text-center mb-2">Meine Kompetenzen</h2>
+    <p class="reveal text-gray-600 text-center mb-12 max-w-2xl mx-auto" style="transition-delay: 0.1s">
+      Webentwicklung aus Bern: Webseiten, Webapplikationen und Apps, Automatisierungen und KI-Beratung für KMU,
+      Startups und Vereine.
+    </p>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 text-center">
       <div class="reveal flex flex-col h-full">
         <img src={`${base}img/icon/cms.webp`} alt="" class="h-12 w-12 mx-auto mb-4 object-contain" width="55" height="50" loading="lazy" />
@@ -14,17 +19,19 @@ const base = import.meta.env.BASE_URL;
         <button data-drawer="webapplikationen" class="mt-auto inline-block border border-brand text-brand hover:bg-brand hover:text-white transition-colors px-5 py-2 text-sm font-display tracking-wide">
           Mehr Infos
         </button>
+        <a href={`${base}leistungen/webapplikation-app-entwicklung-bern/`} class="mt-3 text-sm font-display text-gray-500 hover:text-brand transition-colors">Alle Details →</a>
       </div>
 
       <div class="reveal flex flex-col h-full" style="transition-delay: 0.15s">
         <img src={`${base}img/icon/design.webp`} alt="" class="h-12 w-12 mx-auto mb-4 object-contain" width="63" height="56" loading="lazy" />
-        <h3 class="font-display text-xl text-brand mb-4">Webauftritte</h3>
+        <h3 class="font-display text-xl text-brand mb-4">Webseiten</h3>
         <p class="text-gray-700 text-sm leading-relaxed mb-6">
           Ich gestalte und entwickle deinen professionellen Webauftritt, responsiv, modern und auf deine Marke zugeschnitten.
         </p>
         <button data-drawer="webauftritte" class="mt-auto inline-block border border-brand text-brand hover:bg-brand hover:text-white transition-colors px-5 py-2 text-sm font-display tracking-wide">
           Mehr Infos
         </button>
+        <a href={`${base}leistungen/webseite-erstellen-bern/`} class="mt-3 text-sm font-display text-gray-500 hover:text-brand transition-colors">Alle Details →</a>
       </div>
 
       <div class="reveal flex flex-col h-full" style="transition-delay: 0.3s">
@@ -36,17 +43,19 @@ const base = import.meta.env.BASE_URL;
         <button data-drawer="automatisierungen" class="mt-auto inline-block border border-brand text-brand hover:bg-brand hover:text-white transition-colors px-5 py-2 text-sm font-display tracking-wide">
           Mehr Infos
         </button>
+        <a href={`${base}leistungen/automatisierung-digitalisierung-bern/`} class="mt-3 text-sm font-display text-gray-500 hover:text-brand transition-colors">Alle Details →</a>
       </div>
 
       <div class="reveal flex flex-col h-full" style="transition-delay: 0.45s">
         <img src={`${base}img/icon/resp.webp`} alt="" class="h-12 w-12 mx-auto mb-4 object-contain" width="63" height="58" loading="lazy" />
-        <h3 class="font-display text-xl text-brand mb-4">Beratung KI</h3>
+        <h3 class="font-display text-xl text-brand mb-4">KI-Beratung</h3>
         <p class="text-gray-700 text-sm leading-relaxed mb-6">
           LLMs, Claude Code, oder ChatGPT sind für mich alles andere als Fremdwörter und werden bereits heute in meinen Prozessen wo sinnvoll auch eingesetzt!
         </p>
         <button data-drawer="ai-first" class="mt-auto inline-block border border-brand text-brand hover:bg-brand hover:text-white transition-colors px-5 py-2 text-sm font-display tracking-wide">
           Mehr Infos
         </button>
+        <a href={`${base}leistungen/ki-beratung-bern/`} class="mt-3 text-sm font-display text-gray-500 hover:text-brand transition-colors">Alle Details →</a>
       </div>
     </div>
   </div>
