@@ -64,7 +64,7 @@ export const services: Service[] = [
       { title: 'Matte Brennerei', url: '/projekte/matte-brennerei/', text: 'Onlineshop für B2B und B2C aus der Berner Matte, mit Event-Verwaltung und Versandanbindung.' },
     ],
     faq: [
-      { q: 'Was kostet eine Webseite?', a: 'Das hängt vom Umfang ab. Eine einfache Visitenkarte ist schnell und günstig umgesetzt, ein mehrsprachiger Auftritt mit Shop braucht mehr. Nach einem kurzen, kostenlosen Gespräch bekommst du ein klares Angebot mit fairem Budget.' },
+      { q: 'Was kostet eine Webseite?', a: 'Das hängt vom Umfang ab. Eine einfache Visitenkarte ist schnell und günstig umgesetzt, ein mehrsprachiger Auftritt mit Shop braucht mehr. Ich arbeite ab CHF 150.– pro Stunde, nach Aufwand oder mit fixem Angebot pro Projekt. Nach einem kurzen, kostenlosen Gespräch bekommst du eine klare Schätzung.' },
       { q: 'Wie schnell ist meine Webseite online?', a: 'Eine einfache Webseite kann in wenigen Tagen live sein, das Aare Fundbüro war in weniger als zwei Tagen fertig. Grössere Projekte plane ich mit dir in Etappen.' },
       { q: 'Wird meine Webseite bei Google gefunden?', a: 'Ja, saubere Technik, schnelle Ladezeiten, strukturierte Daten und gute Texte gehören bei mir zu jeder Webseite dazu. So wirst du auch für Suchen wie «dein Angebot + Bern» gefunden.' },
       { q: 'Arbeitest du nur in Bern?', a: 'Ich sitze in Bern und arbeite gerne mit Kundinnen und Kunden aus der Region. Viele Projekte laufen aber auch problemlos remote mit Firmen aus der ganzen Schweiz.' },
@@ -99,7 +99,7 @@ export const services: Service[] = [
     faq: [
       { q: 'Webapplikation oder App, was brauche ich?', a: 'Oft reicht eine Webapplikation, die auf allen Geräten im Browser läuft. Wenn du Push-Nachrichten, Offline-Nutzung oder eine Präsenz im App Store brauchst, lohnt sich eine App. Ich berate dich ehrlich, was für dein Vorhaben sinnvoll ist.' },
       { q: 'Kannst du auch eine bestehende Applikation übernehmen?', a: 'Ja. Ich analysiere den bestehenden Code, stabilisiere ihn und entwickle ihn weiter, so wie ich es 2015 mit aaremarzili.info gemacht habe.' },
-      { q: 'Wie läuft ein Projekt ab?', a: 'Wir starten mit einem kostenlosen Gespräch, dann folgt ein klares Angebot. Ich entwickle in kurzen Etappen, damit du früh etwas siehst und mitreden kannst.' },
+      { q: 'Wie läuft ein Projekt ab und was kostet es?', a: 'Wir starten mit einem kostenlosen Gespräch, dann folgt ein klares Angebot, ab CHF 150.– pro Stunde oder als Fixpreis für dein Projekt. Ich entwickle in kurzen Etappen, damit du früh etwas siehst und mitreden kannst.' },
     ],
   },
   {
@@ -130,7 +130,7 @@ export const services: Service[] = [
     faq: [
       { q: 'Lohnt sich Automatisierung auch für kleine Firmen?', a: 'Gerade für kleine Teams. Wenn jemand jede Woche Stunden mit derselben Routinearbeit verbringt, rechnet sich eine Automatisierung oft schon nach wenigen Monaten.' },
       { q: 'Welche Tools kannst du verbinden?', a: 'Fast alles, was eine Schnittstelle hat: Onlineshops, Buchhaltungs- und CRM-Systeme, Google Workspace, Microsoft 365, Zahlungsanbieter und mehr. Wo es keine Schnittstelle gibt, finden wir oft trotzdem einen Weg.' },
-      { q: 'Wie fangen wir an?', a: 'Mit einem kurzen Gespräch, in dem du mir zeigst, wo es heute hakt. Danach schlage ich dir die Automatisierung vor, die am meisten bringt.' },
+      { q: 'Wie fangen wir an, und was kostet es?', a: 'Mit einem kurzen, kostenlosen Gespräch, in dem du mir zeigst, wo es heute hakt. Danach schlage ich dir die Automatisierung vor, die am meisten bringt. Ich arbeite ab CHF 150.– pro Stunde oder mit fixem Angebot pro Fall.' },
     ],
   },
   {
@@ -160,6 +160,7 @@ export const services: Service[] = [
       { title: 'Aaremarzili', url: '/projekte/aaremarzili/', text: 'KI-gestützt und datengetrieben, mit Feature Flags und A/B-Testing.' },
     ],
     faq: [
+      { q: 'Was kostet eine KI-Beratung?', a: 'Beratung und Umsetzung gibt es ab CHF 150.– pro Stunde, fallweise auch als fixes Angebot. Das erste Gespräch ist kostenlos.' },
       { q: 'Ist KI für mein KMU überhaupt relevant?', a: 'Sehr wahrscheinlich, aber nicht überall. Typische Einsatzgebiete sind Texte und Offerten, Kundenanfragen, interne Wissenssuche und Auswertungen. Ich zeige dir konkret, wo sich der Einsatz lohnt.' },
       { q: 'Was ist mit Datenschutz?', a: 'Den klären wir von Anfang an. Je nach Anwendungsfall wählen wir Anbieter und Einstellungen so, dass deine Daten und die deiner Kundschaft geschützt bleiben.' },
       { q: 'Kann ich KI in meine bestehende Webseite oder App einbauen?', a: 'Meistens ja. Ein Chatbot, eine intelligente Suche oder automatische Texte lassen sich oft in bestehende Systeme integrieren, ohne alles neu zu bauen.' },
